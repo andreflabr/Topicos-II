@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Balão Divertido 🎈</title>
+  <style>
+    body {
+      text-align: center;
+      background: linear-gradient(135deg, #f9d423 0%, #ff4e50 100%);
+      font-family: 'Arial Rounded MT Bold', Arial, sans-serif;
+    }
+    h1 {
+      color: #fff;
+      margin-top: 2rem;
+      text-shadow: 2px 2px 8px #ff5470;
+    }
+    #balao {
+      width: 100px;
+      height: 140px;
+      background: radial-gradient(circle at 60% 40%, #fff7a5 40%, #ff5470 100%);
+      border-radius: 50% 50% 50% 50% / 60% 60% 50% 50%;
+      margin: 40px auto 20px auto;
+      position: relative;
+      transition: transform 0.7s cubic-bezier(.47,1.64,.41,.8);
+    }
+    #balao:after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -18px;
+      width: 4px;
+      height: 24px;
+      background: #ff5470;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+    #subir {
+      font-size: 1rem;
+      background: #42e6a4;
+      border: none;
+      padding: 12px 28px;
+      margin-top: 12px;
+      color: #012a4a;
+      border-radius: 24px;
+      cursor: pointer;
+      box-shadow: 2px 2px 16px 0 #42e6a4bb;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    #subir:hover {
+      background: #63fab9;
+    }
+  </style>
+</head>
+<body>
+  <h1>Balão Divertido 🎈</h1>
+  <div id="balao"></div>
+  <button id="subir">Clique e veja o balão voar!</button>
+  <script>
+    const balao = document.getElementById('balao');
+    const btn = document.getElementById('subir');
+    btn.onclick = () => {
+      balao.style.transform = "translateY(-420px) scale(1.15) rotate(-12deg)";
+      setTimeout(() => {
+        balao.style.transform = "none";
+      }, 1800);
+    };
+  </script>
+</body>
+</html>
